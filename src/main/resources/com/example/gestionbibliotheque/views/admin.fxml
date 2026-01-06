@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.*?>
+
+<TabPane xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml"
+         fx:controller="com.example.gestionbibliotheque.controller.AdminController"
+         tabClosingPolicy="UNAVAILABLE">
+
+    <!-- Onglet Statistiques -->
+    <Tab text="📊 Statistiques">
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="20" style="-fx-padding: 20px;">
+                <!-- Indicateurs rapides -->
+                <GridPane hgap="20" vgap="15">
+                    <Label text="Indicateurs Clés"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 0 0 10px 0;"
+                           GridPane.columnSpan="4"/>
+
+                    <!-- Ligne 1 -->
+                    <VBox style="-fx-background-color: #e8f4fd; -fx-padding: 15px; -fx-background-radius: 10px;"
+                          GridPane.rowIndex="1" GridPane.columnIndex="0">
+                        <Label text="Livres" style="-fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                        <Label fx:id="lblTotalLivres" text="0"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox style="-fx-background-color: #e8f8f4; -fx-padding: 15px; -fx-background-radius: 10px;"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <Label text="Adhérents" style="-fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+                        <Label fx:id="lblTotalAdherents" text="0"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <!-- Ajouter les autres indicateurs... -->
+                </GridPane>
+
+                <!-- Graphiques -->
+                <HBox spacing="20">
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <BarChart fx:id="chartLivresParCategorie"
+                                  legendVisible="false"
+                                  animated="true"/>
+                    </VBox>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <LineChart fx:id="chartEmpruntsMensuels"
+                                   legendVisible="true"
+                                   animated="true"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Outils de rapport -->
+                <HBox spacing="10">
+                    <DatePicker fx:id="dateDebut" promptText="Date début"/>
+                    <Label text="à"/>
+                    <DatePicker fx:id="dateFin" promptText="Date fin"/>
+                    <Button fx:id="btnGenererRapport" text="📄 Générer Rapport"/>
+                    <Button fx:id="btnExporterStats" text="📤 Exporter Stats"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </Tab>
+
+    <!-- Ajouter les autres onglets... -->
+
+</TabPane>

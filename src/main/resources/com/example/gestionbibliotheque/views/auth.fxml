@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.gestionbibliotheque.controller.AuthController"
+      alignment="CENTER" spacing="30"
+      style="-fx-padding: 50; -fx-background-color: linear-gradient(to bottom, #f8f9fa, #e9ecef);">
+
+    <!-- En-tête -->
+    <VBox alignment="CENTER" spacing="10">
+        <Text style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-fill: #2c3e50;">
+            📚 Gestion de Bibliothèque
+        </Text>
+        <Text style="-fx-font-size: 16px; -fx-fill: #7f8c8d;">
+            Connexion Administrateur
+        </Text>
+    </VBox>
+
+    <!-- Formulaire de connexion -->
+    <VBox spacing="20" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);" prefWidth="400">
+
+        <!-- Email -->
+        <VBox spacing="5">
+            <Label text="Email" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <TextField fx:id="txtEmail"
+                       promptText="admin@bibliotheque.com"
+                       style="-fx-padding: 10; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+        </VBox>
+
+        <!-- Mot de passe -->
+        <VBox spacing="5">
+            <HBox spacing="5">
+                <Label text="Mot de passe" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink fx:id="linkResetPassword"
+                           text="Mot de passe oublié?"
+                           onAction="#handleResetPassword"
+                           style="-fx-text-fill: #3498db;"/>
+            </HBox>
+            <PasswordField fx:id="txtPassword"
+                           promptText="Votre mot de passe"
+                           style="-fx-padding: 10; -fx-font-size: 14px; -fx-background-radius: 5;"
+                           onAction="#handleLogin"/>
+        </VBox>
+
+        <!-- Message d'erreur -->
+        <Label fx:id="lblError"
+               style="-fx-text-fill: #e74c3c; -fx-font-size: 13px; -fx-wrap-text: true; -fx-alignment: center;"
+               visible="false"/>
+
+        <!-- Bouton -->
+        <Button fx:id="btnLogin"
+                text="Se connecter"
+                onAction="#handleLogin"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12 25; -fx-font-size: 15px; -fx-background-radius: 5;"
+                defaultButton="true"/>
+
+    </VBox>
+
+    <!-- Statut -->
+    <VBox alignment="CENTER" spacing="5" style="-fx-background-color: rgba(52, 152, 219, 0.1); -fx-padding: 15; -fx-background-radius: 10;">
+        <HBox alignment="CENTER" spacing="10">
+            <Text text="✓" style="-fx-fill: green; -fx-font-weight: bold; -fx-font-size: 16px;"/>
+            <Text style="-fx-font-size: 14px; -fx-fill: #2c3e50; -fx-font-weight: bold;">
+                Base de données connectée
+            </Text>
+        </HBox>
+        <Text style="-fx-font-size: 12px; -fx-fill: #7f8c8d;">
+            MySQL - Port 3306 - gestion_bibliotheque
+        </Text>
+    </VBox>
+
+    <!-- Informations -->
+    <VBox alignment="CENTER" spacing="5">
+        <Text style="-fx-font-size: 12px; -fx-fill: #95a5a6;">
+            📞 Support: 05 22 34 56 78 • ✉️ contact@bibliotheque.ma
+        </Text>
+        <Text style="-fx-font-size: 11px; -fx-fill: #bdc3c7;">
+            © 2024 GestionBibliotheque v1.0
+        </Text>
+    </VBox>
+
+</VBox>

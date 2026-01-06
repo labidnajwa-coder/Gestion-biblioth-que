@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.gestionbibliotheque.controller.StatistiquesController"
+      styleClass="content-area" spacing="20">
+
+    <!-- En-tête -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox>
+            <Text text="📊 Tableau de Bord Statistiques" styleClass="content-title"/>
+            <Text text="Analyse complète des performances de la bibliothèque"
+                  styleClass="content-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄" styleClass="btn btn-icon" onAction="#actualiserDonnees"/>
+    </HBox>
+
+    <!-- Filtres et outils -->
+    <VBox styleClass="card" spacing="15">
+        <Text text="Paramètres d'analyse" styleClass="card-title"/>
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <VBox spacing="5" styleClass="form-group">
+                <Label text="Période" styleClass="form-label"/>
+                <HBox spacing="10">
+                    <DatePicker fx:id="dateDebut" styleClass="form-control"/>
+                    <Label text="à"/>
+                    <DatePicker fx:id="dateFin" styleClass="form-control"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="5" styleClass="form-group">
+                <Label text="Type de rapport" styleClass="form-label"/>
+                <ComboBox fx:id="comboTypeRapport" styleClass="form-control" prefWidth="250"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="5">
+                <HBox spacing="10">
+                    <Button fx:id="btnActualiser" text="Actualiser" styleClass="btn btn-primary"/>
+                    <Button fx:id="btnExporter" text="📥 Exporter" styleClass="btn btn-success"/>
+                    <Button fx:id="btnImprimer" text="🖨️ Imprimer" styleClass="btn btn-secondary"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Indicateurs clés -->
+    <GridPane hgap="15" vgap="15">
+        <Text text="Indicateurs Clés" styleClass="text-subtitle" GridPane.columnSpan="4"/>
+
+        <!-- Ligne 1 -->
+        <VBox styleClass="stat-card" style="-fx-background-color: #e8f4fd;"
+              GridPane.rowIndex="1" GridPane.columnIndex="0">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="📚" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Livres" styleClass="stat-label"/>
+                    <Label fx:id="lblStatLivres" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="stat-card" style="-fx-background-color: #e8f8f4;"
+              GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="👥" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Adhérents" styleClass="stat-label"/>
+                    <Label fx:id="lblStatAdherents" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="stat-card" style="-fx-background-color: #fff8e1;"
+              GridPane.rowIndex="1" GridPane.columnIndex="2">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="🔄" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Emprunts actifs" styleClass="stat-label"/>
+                    <Label fx:id="lblStatEmprunts" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="stat-card" style="-fx-background-color: #ffebee;"
+              GridPane.rowIndex="1" GridPane.columnIndex="3">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="⚠️" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Retards" styleClass="stat-label"/>
+                    <Label fx:id="lblStatRetards" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Ligne 2 -->
+        <VBox styleClass="stat-card" style="-fx-background-color: #f3e5f5;"
+              GridPane.rowIndex="2" GridPane.columnIndex="0">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="📅" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Réservations" styleClass="stat-label"/>
+                    <Label fx:id="lblStatReservations" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="stat-card" style="-fx-background-color: #e0f2f1;"
+              GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="💰" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Pénalités" styleClass="stat-label"/>
+                    <Label fx:id="lblStatPenalites" text="0 €" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="stat-card" style="-fx-background-color: #e3f2fd;"
+              GridPane.rowIndex="2" GridPane.columnIndex="2">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="📈" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Taux occupation" styleClass="stat-label"/>
+                    <Label fx:id="lblStatOccupation" text="0%" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="stat-card" style="-fx-background-color: #f1f8e9;"
+              GridPane.rowIndex="2" GridPane.columnIndex="3">
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Text text="📊" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Tendance" styleClass="stat-label"/>
+                    <Label fx:id="lblStatTendance" text="Stable" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </GridPane>
+
+    <!-- Graphiques - Ligne 1 -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Top des livres -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+            <HBox>
+                <Text text="🏆 Top 5 des livres les plus empruntés" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="3 derniers mois" styleClass="text-small"/>
+            </HBox>
+            <BarChart fx:id="chartTopLivres"
+                      title=""
+                      legendVisible="true"
+                      animated="true"
+                      HBox.hgrow="ALWAYS"
+                      VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Livres" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Nombre d'emprunts" />
+                </yAxis>
+            </BarChart>
+        </VBox>
+
+        <!-- Évolution des emprunts -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+            <HBox>
+                <Text text="📈 Évolution des emprunts" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Comparaison annuelle" styleClass="text-small"/>
+            </HBox>
+            <LineChart fx:id="chartEvolution"
+                       title=""
+                       legendVisible="true"
+                       animated="true"
+                       HBox.hgrow="ALWAYS"
+                       VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Mois" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Nombre d'emprunts" />
+                </yAxis>
+            </LineChart>
+        </VBox>
+    </HBox>
+
+    <!-- Graphiques - Ligne 2 -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Répartition par catégorie -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+            <HBox>
+                <Text text="📚 Répartition par catégorie" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Pourcentage total" styleClass="text-small"/>
+            </HBox>
+            <PieChart fx:id="chartRepartition"
+                      title=""
+                      legendVisible="true"
+                      animated="true"
+                      HBox.hgrow="ALWAYS"
+                      VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Fréquentation journalière -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+            <HBox>
+                <Text text="👣 Fréquentation journalière" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Moyenne sur 6 jours" styleClass="text-small"/>
+            </HBox>
+            <AreaChart fx:id="chartFrequentation"
+                       title=""
+                       legendVisible="true"
+                       animated="true"
+                       HBox.hgrow="ALWAYS"
+                       VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis label="Jour" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Nombre de visiteurs" />
+                </yAxis>
+            </AreaChart>
+        </VBox>
+    </HBox>
+
+    <!-- Détails supplémentaires -->
+    <VBox fx:id="boxIndicateurs" styleClass="card" spacing="15">
+        <Text text="📋 Détails des indicateurs" styleClass="card-title"/>
+
+        <GridPane hgap="15" vgap="10">
+            <!-- Colonne 1 -->
+            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="⏱️ Performance journalière" styleClass="text-small"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="• 34 emprunts aujourd'hui"/>
+                <Label text="• 12 retours effectués"/>
+                <Label text="• 8 nouvelles inscriptions"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <Label text="📅 Événements à venir" styleClass="text-small"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="• 15 adhésions expirent cette semaine"/>
+                <Label text="• 3 livres en attente de retour"/>
+                <Label text="• 1 inventaire prévu demain"/>
+            </VBox>
+
+            <!-- Colonne 2 -->
+            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="🎯 Objectifs du mois" styleClass="text-small"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="• 200 emprunts ciblés"/>
+                <Label text="• 30 nouvelles inscriptions"/>
+                <Label text="• Taux de retour 95%"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <Label text="🔔 Alertes" styleClass="text-small"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="• 5 livres manquants"/>
+                <Label text="• 2 adhérents en retard critique"/>
+                <Label text="• Stock bas sur 3 catégories"/>
+            </VBox>
+
+            <!-- Colonne 3 -->
+            <VBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="🏆 Performances" styleClass="text-small"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="• Catégorie la plus populaire: Roman"/>
+                <Label text="• Auteur le plus emprunté: Victor Hugo"/>
+                <Label text="• Période de pointe: 16h-18h"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="2">
+                <Label text="💡 Recommandations" styleClass="text-small"
+                       style="-fx-font-weight: bold;"/>
+                <Label text="• Augmenter le stock de Science-Fiction"/>
+                <Label text="• Promouvoir les nouveautés"/>
+                <Label text="• Réviser les horaires du weekend"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Pied de page -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="📊 Dernière mise à jour: aujourd'hui à " styleClass="text-small"/>
+        <Label fx:id="lblDerniereMAJ" text="00:00" styleClass="text-small"
+               style="-fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Statistiques mises à jour automatiquement toutes les heures"
+               styleClass="text-small" style="-fx-font-style: italic;"/>
+    </HBox>
+
+</VBox>

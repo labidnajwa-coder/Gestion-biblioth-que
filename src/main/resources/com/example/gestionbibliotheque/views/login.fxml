@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.gestionbibliotheque.controller.AuthController"
+            style="-fx-background-color: linear-gradient(to bottom right, #2c3e50, #3498db);">
+
+    <center>
+        <VBox alignment="CENTER" spacing="30">
+            <!-- Logo/Titre -->
+            <VBox alignment="CENTER" spacing="10">
+                <ImageView fitWidth="100" fitHeight="100">
+                    <Image url="@images/library_icon.png"/>
+                </ImageView>
+                <Text text="Gestion Bibliothèque"
+                      style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-fill: white;"/>
+                <Text text="Système de gestion intégré"
+                      style="-fx-font-size: 16px; -fx-fill: #ecf0f1;"/>
+            </VBox>
+
+            <!-- Formulaire -->
+            <VBox alignment="CENTER" spacing="20"
+                  style="-fx-background-color: white; -fx-padding: 30px; -fx-background-radius: 10px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);"
+                  maxWidth="400">
+
+                <Text text="Connexion" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+
+                <VBox spacing="15" style="-fx-pref-width: 300;">
+                    <Label text="Email:" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                    <TextField fx:id="txtEmail" promptText="votre@email.com"
+                               style="-fx-pref-height: 40px; -fx-font-size: 14px;"/>
+
+                    <Label text="Mot de passe:" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                    <PasswordField fx:id="txtPassword" promptText="Votre mot de passe"
+                                   style="-fx-pref-height: 40px; -fx-font-size: 14px;"/>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Hyperlink fx:id="linkResetPassword" text="Mot de passe oublié?"
+                                   style="-fx-text-fill: #3498db; -fx-font-size: 12px;"
+                                   onAction="#handleResetPassword"/>
+                    </HBox>
+
+                    <Button fx:id="btnLogin" text="Se connecter"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-pref-height: 45px; -fx-pref-width: 200px; -fx-background-radius: 5px;"
+                            onAction="#handleLogin"/>
+
+                    <Label fx:id="lblError"
+                           style="-fx-text-fill: #e74c3c; -fx-font-weight: bold; -fx-wrap-text: true;"
+                           visible="false"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Informations connexion -->
+                <VBox spacing="5" style="-fx-padding: 10px; -fx-background-color: #f8f9fa; -fx-background-radius: 5px;">
+                    <Text text="Comptes de démonstration:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <Text text="Admin: admin@biblio.fr / admin123" style="-fx-font-size: 11px; -fx-fill: #666;"/>
+                    <Text text="Bibliothécaire: biblio@biblio.fr / biblio123" style="-fx-font-size: 11px; -fx-fill: #666;"/>
+                    <Text text="Adhérent: adherent@biblio.fr / adherent123" style="-fx-font-size: 11px; -fx-fill: #666;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Footer -->
+            <Text text="© 2024 Gestion Bibliothèque - Version 1.0"
+                  style="-fx-font-size: 12px; -fx-fill: #ecf0f1;"/>
+        </VBox>
+    </center>
+
+</BorderPane>
+

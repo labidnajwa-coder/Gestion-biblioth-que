@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.gestionbibliotheque.controller.FicheAdherentController"
+      spacing="0"
+      style="-fx-background-color: white;">
+
+    <!-- En-tête avec numéro et bouton fermer -->
+    <HBox style="-fx-background-color: #2c3e50; -fx-padding: 15px;">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <ImageView fitWidth="32" fitHeight="32">
+                <Image url="@images/user_white.png"/>
+            </ImageView>
+            <VBox spacing="2">
+                <Text text="FICHE ADHÉRENT"
+                      style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: white;"/>
+                <Label fx:id="lblNumero"
+                       style="-fx-font-size: 12px; -fx-text-fill: #bdc3c7;"/>
+            </VBox>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="✕"
+                onAction="#handleFermer"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 16px;
+                       -fx-font-weight: bold; -fx-padding: 0; -fx-min-width: 30; -fx-min-height: 30;"/>
+    </HBox>
+
+    <!-- Contenu principal -->
+    <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-border-color: transparent;">
+        <VBox spacing="20" style="-fx-padding: 20px;">
+
+            <!-- Section 1: Informations personnelles -->
+            <VBox spacing="15" styleClass="card">
+                <Text text="👤 INFORMATIONS PERSONNELLES"
+                      style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+
+                <GridPane hgap="20" vgap="15">
+                    <!-- Ligne 1 -->
+                    <Label text="Nom complet:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"
+                           GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblNomComplet"
+                           style="-fx-text-fill: #333;"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Email:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"
+                           GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <Label fx:id="lblEmail"
+                           style="-fx-text-fill: #333;"
+                           GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <!-- Ligne 2 -->
+                    <Label text="Téléphone:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblTelephone"
+                           style="-fx-text-fill: #333;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Statut:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <Label fx:id="lblStatut"
+                           style="-fx-font-weight: bold;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                </GridPane>
+
+                <VBox spacing="5">
+                    <Label text="Adresse:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                    <Label fx:id="lblAdresse"
+                           style="-fx-text-fill: #333; -fx-wrap-text: true;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Section 2: Adhésion et pénalités -->
+            <HBox spacing="20">
+                <!-- Carte d'adhésion -->
+                <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Text text="🎫" style="-fx-font-size: 20px;"/>
+                        <Text text="ADHÉSION"
+                              style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+                    </HBox>
+
+                    <GridPane hgap="15" vgap="10">
+                        <Label text="Date d'inscription:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #555;"
+                               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblDateInscription"
+                               style="-fx-text-fill: #333;"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Date d'expiration:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #555;"
+                               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblDateExpiration"
+                               style="-fx-text-fill: #333;"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <VBox spacing="5" style="-fx-padding: 10px; -fx-background-color: #f8f9fa; -fx-background-radius: 5px;">
+                        <Label text="Validité:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                        <ProgressBar progress="0.7"
+                                     style="-fx-accent: #3498db; -fx-pref-height: 8px;"/>
+                        <Label text="70% restants"
+                               style="-fx-font-size: 11px; -fx-text-fill: #95a5a6;"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Carte des pénalités -->
+                <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Text text="💰" style="-fx-font-size: 20px;"/>
+                        <Text text="PÉNALITÉS"
+                              style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+                    </HBox>
+
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label fx:id="lblPenalites"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                        <Label text="Montant total impayé"
+                               style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Détail des pénalités:"
+                               style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                        <ListView style="-fx-pref-height: 100px;">
+                            <!-- Cette liste serait remplie dynamiquement -->
+                            <Label text="Retard de 5 jours: 2,50 €"
+                                   style="-fx-text-fill: #666; -fx-padding: 2px 0;"/>
+                            <Label text="Retard de 3 jours: 1,50 €"
+                                   style="-fx-text-fill: #666; -fx-padding: 2px 0;"/>
+                        </ListView>
+                    </VBox>
+                </VBox>
+            </HBox>
+
+            <!-- Section 3: Activité récente -->
+            <VBox spacing="15" styleClass="card">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Text text="📊" style="-fx-font-size: 20px;"/>
+                    <Text text="ACTIVITÉ RÉCENTE"
+                          style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+                </HBox>
+
+                <GridPane hgap="20" vgap="10">
+                    <!-- Ligne 1 -->
+                    <VBox alignment="CENTER" spacing="5"
+                          style="-fx-padding: 10px; -fx-background-color: #e8f4fd; -fx-background-radius: 8px;">
+                        <Label text="3"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                        <Label text="Emprunts en cours"
+                               style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" spacing="5"
+                          style="-fx-padding: 10px; -fx-background-color: #ffebee; -fx-background-radius: 8px;">
+                        <Label text="1"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                        <Label text="Retards actifs"
+                               style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" spacing="5"
+                          style="-fx-padding: 10px; -fx-background-color: #e8f8f4; -fx-background-radius: 8px;">
+                        <Label text="12"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                        <Label text="Emprunts total"
+                               style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                    </VBox>
+
+                    <VBox alignment="CENTER" spacing="5"
+                          style="-fx-padding: 10px; -fx-background-color: #fff8e1; -fx-background-radius: 8px;">
+                        <Label text="92%"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #f39c12;"/>
+                        <Label text="Taux de retour"
+                               style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Section 4: Derniers emprunts -->
+            <VBox spacing="15" styleClass="card">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Text text="📚" style="-fx-font-size: 20px;"/>
+                    <Text text="DERNIERS EMPRUNTS"
+                          style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+                </HBox>
+
+                <TableView style="-fx-pref-height: 150px;">
+                    <columns>
+                        <TableColumn text="Livre" prefWidth="200"/>
+                        <TableColumn text="Date emprunt" prefWidth="100"/>
+                        <TableColumn text="Retour prévu" prefWidth="100"/>
+                        <TableColumn text="Statut" prefWidth="100"/>
+                    </columns>
+                    <items>
+                        <!-- Données simulées - à remplacer dynamiquement -->
+                        <TableRow>
+                            <TableCell>
+                                <Label text="Le Petit Prince - Antoine de Saint-Exupéry"/>
+                            </TableCell>
+                            <TableCell>
+                                <Label text="15/12/2024"/>
+                            </TableCell>
+                            <TableCell>
+                                <Label text="22/12/2024"/>
+                            </TableCell>
+                            <TableCell>
+                                <Label text="Retard" style="-fx-text-fill: red; -fx-font-weight: bold;"/>
+                            </TableCell>
+                        </TableRow>
+                        <TableRow>
+                            <TableCell>
+                                <Label text="1984 - George Orwell"/>
+                            </TableCell>
+                            <TableCell>
+                                <Label text="10/12/2024"/>
+                            </TableCell>
+                            <TableCell>
+                                <Label text="24/12/2024"/>
+                            </TableCell>
+                            <TableCell>
+                                <Label text="En cours" style="-fx-text-fill: green; -fx-font-weight: bold;"/>
+                            </TableCell>
+                        </TableRow>
+                    </items>
+                </TableView>
+            </VBox>
+
+            <!-- Section 5: Actions rapides -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="📝 Modifier le profil"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-padding: 10px 20px;"/>
+                <Button text="🔄 Renouveler adhésion"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-padding: 10px 20px;"/>
+                <Button text="💰 Payer pénalités"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-padding: 10px 20px;"/>
+                <Button text="📧 Envoyer rappel"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-padding: 10px 20px;"/>
+                <Button text="🖨️ Imprimer fiche"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold;
+                               -fx-padding: 10px 20px;"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <!-- Pied de page -->
+    <HBox style="-fx-background-color: #f8f9fa; -fx-padding: 10px 20px; -fx-border-color: #e0e0e0; -fx-border-width: 1px 0 0 0;">
+        <Label text="📅 Dernière mise à jour: aujourd'hui à 14:30"
+               style="-fx-font-size: 11px; -fx-text-fill: #95a5a6;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="© Gestion Bibliothèque"
+               style="-fx-font-size: 11px; -fx-text-fill: #95a5a6;"/>
+    </HBox>
+
+</VBox>

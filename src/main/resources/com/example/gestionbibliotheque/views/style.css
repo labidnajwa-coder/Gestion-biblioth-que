@@ -1,0 +1,544 @@
+/* Variables de couleurs */
+.root {
+    -fx-primary-color: #2c3e50;
+    -fx-secondary-color: #3498db;
+    -fx-success-color: #27ae60;
+    -fx-danger-color: #e74c3c;
+    -fx-warning-color: #f39c12;
+    -fx-light-color: #ecf0f1;
+    -fx-dark-color: #2c3e50;
+}
+
+/* Styles généraux */
+.title-text {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-fill: -fx-primary-color;
+}
+
+.subtitle-text {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-fill: -fx-dark-color;
+}
+
+/* Formulaire de connexion */
+.login-form {
+    -fx-padding: 20px;
+    -fx-background-color: white;
+    -fx-border-color: -fx-light-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+}
+
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-dark-color;
+}
+
+.error-label {
+    -fx-text-fill: -fx-danger-color;
+    -fx-font-weight: bold;
+}
+
+/* Boutons */
+.btn-primary {
+    -fx-background-color: -fx-secondary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2980b9;
+}
+
+.btn-logout {
+    -fx-background-color: -fx-danger-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Header */
+.header {
+    -fx-background-color: -fx-primary-color;
+    -fx-padding: 15px;
+}
+
+.header-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-fill: white;
+}
+
+.welcome-text {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.role-text {
+    -fx-text-fill: -fx-light-color;
+    -fx-font-style: italic;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #34495e;
+    -fx-padding: 20px;
+}
+
+.sidebar-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: white;
+}
+
+.sidebar-subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-fill: -fx-light-color;
+}
+
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10px 15px;
+    -fx-border-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+}
+
+/* Content */
+.content-pane {
+    -fx-padding: 20px;
+    -fx-background-color: -fx-light-color;
+}
+
+.welcome-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-fill: -fx-primary-color;
+}
+
+.welcome-subtitle {
+    -fx-font-size: 16px;
+    -fx-fill: #7f8c8d;
+}
+
+/* Tableaux */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+}
+
+.table-view .column-header {
+    -fx-background-color: -fx-primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-border-color: #eee;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -fx-secondary-color;
+    -fx-text-fill: white;
+}
+
+/* Footer */
+.footer {
+    -fx-background-color: -fx-dark-color;
+    -fx-padding: 10px;
+}
+
+.footer Label {
+    -fx-text-fill: white;
+}
+
+/* Statistiques */
+.stats {
+    -fx-padding: 10px;
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-border-radius: 5px;
+}
+
+.stats Label {
+    -fx-text-fill: white;
+    -fx-padding: 5px 0;
+}
+
+/* Alertes */
+.alert {
+    -fx-font-size: 14px;
+}
+
+.alert.success {
+    -fx-text-fill: -fx-success-color;
+}
+
+.alert.error {
+    -fx-text-fill: -fx-danger-color;
+}
+
+.alert.info {
+    -fx-text-fill: -fx-secondary-color;
+}
+
+
+/* =============================================
+   STATISTIQUES SPÉCIFIQUES
+   ============================================= */
+.chart {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+}
+
+.chart-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-primary;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+}
+
+.chart-legend-item {
+    -fx-font-size: 12px;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: rgba(0, 0, 0, 0.1);
+    -fx-stroke-dash-array: 2 5;
+}
+
+.axis {
+    -fx-tick-label-font-size: 11px;
+    -fx-tick-label-fill: -fx-gray;
+}
+
+.axis-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-primary;
+}
+
+/* BarChart */
+.default-color0.chart-bar {
+    -fx-bar-fill: #3498db;
+}
+
+.default-color1.chart-bar {
+    -fx-bar-fill: #2ecc71;
+}
+
+.default-color2.chart-bar {
+    -fx-bar-fill: #e74c3c;
+}
+
+.default-color3.chart-bar {
+    -fx-bar-fill: #f39c12;
+}
+
+.default-color4.chart-bar {
+    -fx-bar-fill: #9b59b6;
+}
+
+/* LineChart */
+.default-color0.chart-series-line {
+    -fx-stroke: #3498db;
+    -fx-stroke-width: 2px;
+}
+
+.default-color1.chart-series-line {
+    -fx-stroke: #e74c3c;
+    -fx-stroke-width: 2px;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #3498db, white;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+}
+
+.default-color1.chart-line-symbol {
+    -fx-background-color: #e74c3c, white;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+}
+
+/* PieChart */
+.chart-pie-label {
+    -fx-font-size: 11px;
+    -fx-fill: -fx-primary;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: -fx-gray;
+    -fx-stroke-dash-array: 2 2;
+}
+
+/* AreaChart */
+.default-color0.chart-area-symbol {
+    -fx-background-color: rgba(52, 152, 219, 0.8), white;
+}
+
+.default-color0.chart-series-area-fill {
+    -fx-fill: linear-gradient(
+            from 0% 0% to 0% 100%,
+            rgba(52, 152, 219, 0.3) 0%,
+            rgba(52, 152, 219, 0.1) 100%
+    );
+}
+
+.default-color0.chart-series-area-line {
+    -fx-stroke: #3498db;
+    -fx-stroke-width: 2px;
+}
+
+/* Indicateurs */
+.indicator-grid {
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+}
+
+.indicator-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 2);
+}
+
+.indicator-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-gray;
+}
+
+.indicator-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary;
+}
+
+.indicator-change {
+    -fx-font-size: 11px;
+    -fx-padding: 2px 6px;
+    -fx-background-radius: 10px;
+}
+
+.indicator-change.positive {
+    -fx-background-color: rgba(46, 204, 113, 0.1);
+    -fx-text-fill: #27ae60;
+}
+
+.indicator-change.negative {
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+    -fx-text-fill: #e74c3c;
+}
+
+/* Tooltip pour les graphiques */
+.chart-tooltip-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: rgba(0, 0, 0, 0.8);
+    -fx-background-radius: 4px;
+    -fx-padding: 5px 10px;
+}
+
+/* Légende personnalisée */
+.legend-box {
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-background-radius: 5px;
+    -fx-padding: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* =============================================
+   FICHE ADHERENT SPÉCIFIQUE
+   ============================================= */
+.fiche-adherent {
+    -fx-background-color: white;
+}
+
+.fiche-header {
+    -fx-background-color: -fx-primary;
+    -fx-padding: 15px;
+}
+
+.fiche-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.fiche-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #bdc3c7;
+}
+
+.fiche-section {
+    -fx-padding: 20px;
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.fiche-section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary;
+    -fx-padding: 0 0 10px 0;
+}
+
+.fiche-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #555;
+    -fx-padding: 2px 0;
+}
+
+.fiche-value {
+    -fx-text-fill: #333;
+    -fx-padding: 2px 0;
+}
+
+.fiche-stat-card {
+    -fx-padding: 15px;
+    -fx-background-radius: 8px;
+    -fx-alignment: center;
+}
+
+.fiche-stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.fiche-stat-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #666;
+}
+
+/* Couleurs pour les cartes de statistiques */
+.stat-card-blue {
+    -fx-background-color: #e8f4fd;
+}
+
+.stat-card-red {
+    -fx-background-color: #ffebee;
+}
+
+.stat-card-green {
+    -fx-background-color: #e8f8f4;
+}
+
+.stat-card-yellow {
+    -fx-background-color: #fff8e1;
+}
+
+.stat-card-purple {
+    -fx-background-color: #f3e5f5;
+}
+
+/* Boutons de la fiche */
+.fiche-button {
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.fiche-button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-translate-y: -1px;
+}
+
+/* Tableau dans la fiche */
+.fiche-table {
+    -fx-background-color: transparent;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 5px;
+}
+
+.fiche-table .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e0e0e0;
+    -fx-text-fill: #555;
+    -fx-font-weight: bold;
+}
+
+/* Badge de statut */
+.status-badge {
+    -fx-padding: 3px 10px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-active {
+    -fx-background-color: rgba(46, 204, 113, 0.1);
+    -fx-text-fill: #27ae60;
+}
+
+.status-inactive {
+    -fx-background-color: rgba(149, 165, 166, 0.1);
+    -fx-text-fill: #7f8c8d;
+}
+
+.status-expired {
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+    -fx-text-fill: #e74c3c;
+}
+
+.status-penalty {
+    -fx-background-color: rgba(243, 156, 18, 0.1);
+    -fx-text-fill: #f39c12;
+}
+
+
+/* styles.css */
+.button {
+    -fx-cursor: hand;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-row-cell {
+    -fx-border-color: #f0f0f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.text-field, .text-area, .combo-box {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 4px;
+}
